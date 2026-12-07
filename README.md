@@ -29,8 +29,8 @@ Voice Typing brings a clean, lightweight floating dictation popup (inspired by W
 ## Quick Install (Ubuntu / Debian / Fedora / Arch)
 
 ```bash
-git clone https://github.com/hyper1819/voice-typing.git
-cd voice-typing
+git clone https://github.com/hyper1819/voice-typing-for-linux.git
+cd voice-typing-for-linux
 chmod +x install.sh
 ./install.sh
 ```
@@ -38,7 +38,7 @@ chmod +x install.sh
 Then launch **Voice Typing** from your desktop application menu or run:
 
 ```bash
-~/.local/bin/voice-typing
+~/.local/bin/voice-typing-for-linux
 ```
 
 ---

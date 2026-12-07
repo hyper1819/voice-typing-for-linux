@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Voice Typing",
+  "productName": "Voice Typing for Linux",
   "version": "1.0.0",
   "identifier": "io.github.hyper1819.voicetyping",
   "build": {

@@ -1,5 +1,5 @@
 [package]
-name = "voice-typing"
+name = "voice-typing-for-linux"
 version = "1.0.0"
 edition = "2021"
 description = "Ultra-low-latency on-device Voice Typing & AI Speech Recognition for Ubuntu and Linux"

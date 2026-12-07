@@ -51,16 +51,16 @@ RUSTFLAGS="-C target-cpu=native" cargo build --release
 
 echo "[4/4] Installing binary, icon, and desktop launcher..."
 mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/256x256/apps"
-cp "target/release/voice-typing" "$HOME/.local/bin/voice-typing"
-chmod +x "$HOME/.local/bin/voice-typing"
-cp "icons/icon-256.png" "$HOME/.local/share/icons/hicolor/256x256/apps/voice-typing.png"
+cp "target/release/voice-typing-for-linux" "$HOME/.local/bin/voice-typing-for-linux"
+chmod +x "$HOME/.local/bin/voice-typing-for-linux"
+cp "icons/icon-256.png" "$HOME/.local/share/icons/hicolor/256x256/apps/voice-typing-for-linux.png"
 
-cat <<EOF > "$HOME/.local/share/applications/voice-typing.desktop"
+cat <<EOF > "$HOME/.local/share/applications/voice-typing-for-linux.desktop"
 [Desktop Entry]
-Name=Voice Typing
+Name=Voice Typing for Linux
 Comment=Ultra-low-latency on-device Speech Recognition & Voice Typing
-Exec=$HOME/.local/bin/voice-typing
-Icon=voice-typing
+Exec=$HOME/.local/bin/voice-typing-for-linux
+Icon=voice-typing-for-linux
 Terminal=false
 Type=Application
 Categories=Utility;AudioVideo;Accessibility;
@@ -70,5 +70,5 @@ EOF
 update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
 
 echo ""
-echo "✓ Voice Typing installed!"
-echo "  Launch from your App Menu ('Voice Typing') or run: ~/.local/bin/voice-typing"
+echo "✓ Voice Typing for Linux installed!"
+echo "  Launch from your App Menu ('Voice Typing for Linux') or run: ~/.local/bin/voice-typing-for-linux"
