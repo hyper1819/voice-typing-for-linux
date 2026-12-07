@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Typing — Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <h1>Voice Typing</h1>
+      <span class="page-sub">On-device AI Speech Recognition · 100% local &amp; low-latency</span>
+    </header>
+
+    <!-- ── Speech Recognition Model ────────────────────────── -->
+    <section class="card" id="speechModel">
+      <h2>On-Device Speech Model</h2>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Whisper Model</span>
+          <span class="row-desc" id="modelDesc">Fastest English (~80–150ms latency)</span>
+        </div>
+        <select id="modelSelect" class="input"></select>
+      </div>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Language</span>
+          <span class="row-desc">ISO code (e.g. en, es, fr, de, bn) or "auto"</span>
+        </div>
+        <input id="languageInput" class="input" type="text" spellcheck="false" placeholder="en" />
+      </div>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Live real-time captions</span>
+          <span class="row-desc">Stream partial transcripts inside the popup while speaking</span>
+        </div>
+        <label class="switch">
+          <input id="liveCaptionsToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ── Shortcuts & Behavior ────────────────────────────── -->
+    <section class="card" id="general">
+      <h2>Shortcuts &amp; Behavior</h2>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Voice Typing shortcut</span>
+          <span class="row-desc">Global hotkey to start / stop listening</span>
+        </div>
+        <button id="shortcutBtn" class="btn btn-secondary" type="button">
+          <kbd id="shortcutLabel">Ctrl+Shift+Space</kbd>
+        </button>
+      </div>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Auto-paste into active app</span>
+          <span class="row-desc">Copies text and injects Ctrl+V (or Ctrl+Shift+V in terminals)</span>
+        </div>
+        <label class="switch">
+          <input id="autoPasteToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Preserve clipboard</span>
+          <span class="row-desc">Restore previous clipboard contents after pasting</span>
+        </div>
+        <label class="switch">
+          <input id="preserveClipboardToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Sound cues</span>
+          <span class="row-desc">Play subtle pop sound on start / stop</span>
+        </div>
+        <label class="switch">
+          <input id="playSoundToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Remove filler words</span>
+          <span class="row-desc">Strip "um", "uh", "er", "ah" automatically</span>
+        </div>
+        <label class="switch">
+          <input id="fillersToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-label">
+          <span class="row-title">Auto-stop on silence</span>
+          <span class="row-desc">Automatically transcribe after a pause</span>
+        </div>
+        <select id="silenceSelect" class="input">
+          <option value="5000">5 seconds</option>
+          <option value="10000">10 seconds</option>
+          <option value="30000">30 seconds</option>
+          <option value="300000">Never stop</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- ── Transcribe Pre-recorded Audio File ──────────────── -->
+    <section class="card" id="fileTranscribe">
+      <h2>Transcribe Recorded Audio File</h2>
+      <p class="card-desc">Transcribe local .wav, .mp3, .m4a, .ogg, or .flac files completely offline.</p>
+      <div class="row" style="gap: 8px;">
+        <input id="audioPathInput" class="input" style="flex:1" type="text" placeholder="/path/to/recording.wav" />
+        <button id="transcribeFileBtn" class="btn btn-primary" type="button">Transcribe</button>
+      </div>
+      <textarea id="fileTranscriptOut" class="input" rows="3" style="width:100%;margin-top:8px;resize:vertical" readonly placeholder="Transcription output will appear here and copy to clipboard..."></textarea>
+    </section>
+
+    <!-- ── Text replacements ───────────────────────────────── -->
+    <section class="card" id="replacements">
+      <div class="card-head">
+        <h2>Text Replacements</h2>
+        <button id="addReplacementBtn" class="btn btn-primary" type="button">+ Add</button>
+      </div>
+      <p class="card-desc">Rewrite phrases before pasting (whole-word match, case-insensitive).</p>
+      <div id="replacementList" class="list"></div>
+    </section>
+  </main>
+
+  <div id="statusToast" class="toast" hidden>Saved</div>
+  <script src="settings.js"></script>
+</body>
+</html>

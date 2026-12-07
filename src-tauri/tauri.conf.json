@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Voice Typing",
+  "version": "1.0.0",
+  "identifier": "io.github.hyper1819.voicetyping",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "overlay",
+        "title": "Voice Typing",
+        "width": 256,
+        "height": 152,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "focus": false,
+        "visible": true,
+        "url": "index.html"
+      },
+      {
+        "label": "settings",
+        "title": "Voice Typing — Settings",
+        "width": 560,
+        "height": 680,
+        "resizable": true,
+        "minWidth": 460,
+        "minHeight": 420,
+        "visible": false,
+        "url": "settings.html"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": ["icons/icon.png"],
+    "targets": [],
+    "category": "Utility",
+    "shortDescription": "On-device Voice Typing & AI Speech Recognition for Linux",
+    "longDescription": "Ultra-low-latency on-device speech-to-text popup for Ubuntu and Linux. Runs entirely locally using whisper.cpp with no cloud or API key required."
+  }
+}

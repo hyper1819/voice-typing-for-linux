@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Typing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="popup" class="popup idle">
+    <!-- Top drag bar + close button (matches reference popup) -->
+    <div id="titlebar" class="titlebar" title="Drag to move">
+      <span class="drag-pill" aria-hidden="true"></span>
+      <button id="closeBtn" class="close-btn" type="button" title="Hide popup (keeps running in tray)" aria-label="Hide">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M4 4l8 8M12 4l-8 8" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Main 3-button row: Settings | Blue Mic | Help -->
+    <div class="controls-row">
+      <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3.2" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
+
+      <div class="mic-wrap">
+        <span id="micHalo" class="mic-halo" aria-hidden="true"></span>
+        <button id="micBtn" class="mic-btn" type="button" title="Start / Stop Voice Typing" aria-label="Toggle microphone">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5a3.5 3.5 0 0 0 3.5 3.5zm5.25-3.5a.75.75 0 0 1 1.5 0 6.75 6.75 0 0 1-6 6.71V20.5h2.25a.75.75 0 0 1 0 1.5h-6a.75.75 0 0 1 0-1.5h2.25v-2.79a6.75 6.75 0 0 1-6-6.71.75.75 0 0 1 1.5 0 5.25 5.25 0 1 0 10.5 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <button id="helpBtn" class="icon-btn" type="button" title="Help & Audio File Transcription" aria-label="Help">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.2" />
+          <path d="M9.6 9.5a2.4 2.4 0 0 1 4.65.85c0 1.6-2.25 2.1-2.25 3.4" />
+          <circle cx="12" cy="17" r="0.7" fill="currentColor" stroke="none" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Compact status / live caption / result line -->
+    <div id="statusRow" class="status-row">
+      <span id="statusText" class="status-text">Ready · On-device</span>
+      <button id="copyBtn" class="mini-btn" type="button" hidden>Copy</button>
+    </div>
+
+    <!-- Error banner -->
+    <div id="errorToast" class="error-toast" hidden></div>
+
+    <!-- Expandable Help & Tools Drawer -->
+    <div id="helpDrawer" class="help-drawer" hidden>
+      <div class="help-item">
+        <span class="help-k">Shortcut</span>
+        <kbd id="helpShortcut">Ctrl+Shift+Space</kbd>
+      </div>
+      <div class="help-item">
+        <span class="help-k">Engine</span>
+        <span id="helpModel">tiny.en (Local AI)</span>
+      </div>
+      <div class="help-actions">
+        <label class="file-btn" title="Transcribe a recorded WAV, MP3, M4A, OGG, or FLAC file offline">
+          <span>Transcribe Audio File…</span>
+          <input id="audioFileInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.webm" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>

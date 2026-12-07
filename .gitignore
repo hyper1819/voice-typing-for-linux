@@ -1,0 +1,9 @@
+target/
+src-tauri/target/
+node_modules/
+*.AppImage
+*.deb
+*.rpm
+*.bin
+*.part
+.DS_Store

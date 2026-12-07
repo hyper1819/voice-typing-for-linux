@@ -1,0 +1,9 @@
+{
+  "name": "voice-typing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:ui": "node tests/ui.test.mjs"
+  }
+}
