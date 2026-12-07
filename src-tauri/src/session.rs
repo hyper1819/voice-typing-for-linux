@@ -324,6 +324,22 @@ pub async fn stop_recording(app: &AppState) -> Result<String, String> {
         let preserve = settings.preserve_clipboard;
         let to_paste = raw_text.clone();
 
+        // If the overlay window somehow gained keyboard focus (e.g. Wayland click),
+        // briefly hide it so the compositor returns focus to the user's text box
+        // before injecting Ctrl+V, then restore the popup.
+        let mut hid_for_focus = false;
+        if auto_paste {
+            if let Some(h) = app.emitter.get() {
+                if let Some(w) = h.get_webview_window("overlay") {
+                    if w.is_focused().unwrap_or(false) {
+                        let _ = w.hide();
+                        hid_for_focus = true;
+                        tokio::time::sleep(std::time::Duration::from_millis(60)).await;
+                    }
+                }
+            }
+        }
+
         match tokio::task::spawn_blocking(move || {
             crate::paste::paste_text(&to_paste, auto_paste, preserve, &rules)
         })
@@ -335,6 +351,15 @@ pub async fn stop_recording(app: &AppState) -> Result<String, String> {
             }
             Ok(Err(e)) => log::warn!("clipboard/paste warning: {e}"),
             Err(e) => log::warn!("paste join error: {e}"),
+        }
+
+        if hid_for_focus {
+            if let Some(h) = app.emitter.get() {
+                if let Some(w) = h.get_webview_window("overlay") {
+                    let _ = w.set_focusable(false);
+                    let _ = w.show();
+                }
+            }
         }
     }
 

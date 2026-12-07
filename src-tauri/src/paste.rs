@@ -170,12 +170,54 @@ pub fn clipboard_write(text: &str) -> anyhow::Result<()> {
     Ok(())
 }
 
+fn find_ydotool_socket() -> Option<String> {
+    if let Ok(s) = std::env::var("YDOTOOL_SOCKET") {
+        if std::path::Path::new(&s).exists() {
+            return Some(s);
+        }
+    }
+    if let Ok(xdg) = std::env::var("XDG_RUNTIME_DIR") {
+        let sock = format!("{}/.ydotool_socket", xdg);
+        if std::path::Path::new(&sock).exists() {
+            return Some(sock);
+        }
+    }
+    if std::path::Path::new("/tmp/.ydotool_socket").exists() {
+        return Some("/tmp/.ydotool_socket".into());
+    }
+    None
+}
+
 /// Inject Ctrl+V (or Ctrl+Shift+V in terminals).
-/// Wayland: tries `wtype`, then `ydotool`, then `xdotool` (XWayland).
-/// X11: uses `xdotool`. Returns true if keystroke was injected, false if clipboard-only.
+/// Priority:
+///   1. ydotool (works on Ubuntu GNOME Wayland, KDE Wayland, Sway, and X11)
+///   2. wtype (native Wayland wlroots/KDE)
+///   3. xdotool (X11 and XWayland apps)
+/// Returns true if keystroke was injected, false if clipboard-only.
 pub fn paste_keystroke(in_terminal: bool) -> bool {
+    // 1. ydotool (Linux uinput — works everywhere including Ubuntu GNOME Wayland)
+    // Linux keycodes: 29=LCtrl, 42=LShift, 47=V
+    let ydo_args: Vec<&str> = if in_terminal {
+        vec!["key", "29:1", "42:1", "47:1", "47:0", "42:0", "29:0"]
+    } else {
+        vec!["key", "29:1", "47:1", "47:0", "29:0"]
+    };
+    let mut ydo_cmd = Command::new("ydotool");
+    ydo_cmd
+        .args(&ydo_args)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    if let Some(sock) = find_ydotool_socket() {
+        ydo_cmd.env("YDOTOOL_SOCKET", sock);
+    }
+    if let Ok(st) = ydo_cmd.status() {
+        if st.success() {
+            return true;
+        }
+    }
+
     if is_wayland() {
-        // 1. wtype (native Wayland virtual keyboard)
+        // 2. wtype (wlroots/KDE virtual keyboard)
         let wtype_args: Vec<&str> = if in_terminal {
             vec!["-M", "ctrl", "-M", "shift", "-P", "v", "-p", "v", "-m", "shift", "-m", "ctrl"]
         } else {
@@ -183,23 +225,6 @@ pub fn paste_keystroke(in_terminal: bool) -> bool {
         };
         if let Ok(st) = Command::new("wtype")
             .args(&wtype_args)
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status()
-        {
-            if st.success() {
-                return true;
-            }
-        }
-        // 2. ydotool (uinput daemon)
-        // Linux keycodes: 29=LCtrl, 42=LShift, 47=V
-        let ydo_args: Vec<&str> = if in_terminal {
-            vec!["key", "29:1", "42:1", "47:1", "47:0", "42:0", "29:0"]
-        } else {
-            vec!["key", "29:1", "47:1", "47:0", "29:0"]
-        };
-        if let Ok(st) = Command::new("ydotool")
-            .args(&ydo_args)
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .status()

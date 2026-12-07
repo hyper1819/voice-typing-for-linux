@@ -66,6 +66,7 @@ async fn select_model(
 #[tauri::command]
 fn show_overlay(app: tauri::AppHandle) {
     if let Some(w) = app.get_webview_window("overlay") {
+        let _ = w.set_focusable(false);
         let _ = w.show();
     }
 }
@@ -279,6 +280,10 @@ fn main() {
             {
                 let state = app.state::<session::AppState>();
                 let _ = state.emitter.set(app.handle().clone());
+            }
+
+            if let Some(w) = app.get_webview_window("overlay") {
+                let _ = w.set_focusable(false);
             }
 
             // Listen for second-instance "show" pings so clicking the app icon pops up Voice Typing.

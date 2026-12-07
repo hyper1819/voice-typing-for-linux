@@ -8,7 +8,18 @@ install_deps_ubuntu() {
   sudo apt install -y \
     build-essential pkg-config cmake clang libclang-dev \
     libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev \
-    libasound2-dev wl-clipboard wtype xclip xdotool
+    libasound2-dev wl-clipboard ydotool wtype xclip xdotool
+
+  # Configure uinput access for ydotool so auto-paste works on Ubuntu Wayland
+  if [ ! -f /etc/udev/rules.d/80-uinput.rules ]; then
+    echo 'KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' | \
+      sudo tee /etc/udev/rules.d/80-uinput.rules >/dev/null
+    sudo udevadm control --reload-rules && sudo udevadm trigger || true
+  fi
+  sudo usermod -aG input "$USER" || true
+  if [ -e /dev/uinput ]; then
+    sudo chgrp input /dev/uinput && sudo chmod 0660 /dev/uinput || true
+  fi
 }
 
 install_deps_fedora() {
